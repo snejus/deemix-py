@@ -14,7 +14,8 @@ __version__ = "3.6.6"
 
 # Returns the Resolved URL, the Type and the ID
 def parseLink(link):
-    if 'deezer.page.link' in link: link = urlopen(link).url # Resolve URL shortner
+    if 'deezer.page.link' or 'dzr.page.link' in link: 
+        link = urlopen(link).url # Resolve URL shortner
     # Remove extra stuff
     if '?' in link: link = link[:link.find('?')]
     if '&' in link: link = link[:link.find('&')]
