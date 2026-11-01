@@ -20,8 +20,8 @@ from mutagen.flac import FLACNoHeaderError, error as FLACError
 
 from deezer import TrackFormats
 from deezer.errors import WrongLicense, WrongGeolocation
-from deezer.utils import map_track
 from deemix.types.DownloadObjects import Single, Collection
+from deemix.utils.deezer import map_track
 from deemix.types.Track import Track
 from deemix.types.Picture import StaticPicture
 from deemix.utils import USER_AGENT_HEADER

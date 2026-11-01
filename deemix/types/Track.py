@@ -1,9 +1,10 @@
 import re
 from datetime import datetime
 
-from deezer.utils import map_track, map_album
+from deezer.utils import map_album
 from deezer.errors import APIError, GWAPIError
 from deemix.errors import NoDataToParse, AlbumDoesntExists
+from deemix.utils.deezer import map_track
 
 from deemix.utils import (
     removeFeatures,

@@ -1,4 +1,5 @@
 import requests
+from deezer.utils import map_track as _map_track
 from deemix.utils.crypto import _md5
 from deemix.utils import USER_AGENT_HEADER
 
@@ -50,3 +51,14 @@ def getArlFromAccessToken(accessToken):
     except Exception:
         pass
     return arl
+
+
+def map_track(track):
+    """Map a gw-light track to the public API shape, tolerating missing previews.
+
+    Deezer returns an empty ``MEDIA`` list for tracks without a preview, which
+    ``deezer-py`` does not handle.
+    """
+    if not track.get("MEDIA"):
+        track = {**track, "MEDIA": [{"HREF": None}]}
+    return _map_track(track)

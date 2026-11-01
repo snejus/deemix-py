@@ -1,9 +1,10 @@
 import logging
 
 from deezer.errors import GWAPIError, APIError
-from deezer.utils import map_user_playlist, map_track, map_album
+from deezer.utils import map_user_playlist, map_album
 
 from deemix.types.DownloadObjects import Single, Collection
+from deemix.utils.deezer import map_track
 from deemix.errors import (
     GenerationError,
     ISRCnotOnDeezer,
